@@ -1,4 +1,4 @@
-name: flocicart-ci
+name: FlociCartAWSLocal CI
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
     defaults:
       run:
         # The runnable project lives in a subdirectory of this repository.
-        working-directory: episodes/ep-14-wrap-up/project
+        working-directory:  project
 
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: episodes/ep-14-wrap-up/project/package-lock.json
+          cache-dependency-path: package-lock.json
 
       # Deterministic installs from the lockfile; `npm install` could silently upgrade.
       - name: Install dependencies
