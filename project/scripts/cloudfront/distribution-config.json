@@ -1,0 +1,30 @@
+{
+  "CallerReference": "flocicart-ep09-placeholder",
+  "Comment": "flocicart static distribution",
+  "Enabled": true,
+  "Origins": {
+    "Quantity": 1,
+    "Items": [
+      {
+        "Id": "s3-flocicart-web",
+        "DomainName": "flocicart-web.s3.amazonaws.com",
+        "S3OriginConfig": {
+          "OriginAccessIdentity": ""
+        }
+      }
+    ]
+  },
+  "DefaultCacheBehavior": {
+    "TargetOriginId": "s3-flocicart-web",
+    "ViewerProtocolPolicy": "allow-all",
+    "TrustedSigners": { "Enabled": false, "Quantity": 0 },
+    "ForwardedValues": {
+      "QueryString": false,
+      "Cookies": { "Forward": "none" }
+    },
+    "MinTTL": 0,
+    "DefaultTTL": 60,
+    "MaxTTL": 300
+  },
+  "DefaultRootObject": "index.html"
+}

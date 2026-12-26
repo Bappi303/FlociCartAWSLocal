@@ -1,0 +1,321 @@
+/* FlociCart storefront styling.
+   No build step and no framework - one stylesheet, CSS custom properties for the
+   palette so the dark theme is a single attribute flip on <html>. */
+
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f2f4f9;
+  --text: #14181f;
+  --text-muted: #6b7483;
+  --border: #e3e7ef;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #e8efff;
+  --danger: #dc2626;
+  --danger-soft: #fdeaea;
+  --success: #15803d;
+  --success-soft: #e7f6ec;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 24px rgba(16, 24, 40, .06);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #151b24;
+  --surface-2: #1b232e;
+  --text: #e8edf5;
+  --text-muted: #97a2b3;
+  --border: #26303d;
+  --primary: #4b82f6;
+  --primary-hover: #6798ff;
+  --primary-soft: #1c2c4a;
+  --danger: #f26d6d;
+  --danger-soft: #3a1f22;
+  --success: #4ade80;
+  --success-soft: #17331f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 4rem;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background .2s ease, color .2s ease;
+}
+
+main, .topbar { max-width: 1080px; margin: 0 auto; }
+
+/* ------------------------------ top bar ------------------------------ */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 1.75rem 0 1.25rem;
+}
+.brand { display: flex; align-items: center; gap: .85rem; }
+.logo {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--primary); color: #fff;
+  font-weight: 700; letter-spacing: .02em;
+}
+.topbar h1 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; }
+.sub, .card-sub { margin: .15rem 0 0; color: var(--text-muted); font-size: .85rem; }
+.topbar-actions { display: flex; align-items: center; gap: .6rem; }
+
+/* Health pill. Colour carries meaning, but the text does too - never colour alone. */
+.pill {
+  padding: .25rem .7rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; white-space: nowrap;
+}
+.pill-muted { background: var(--surface-2); color: var(--text-muted); }
+.pill-ok    { background: var(--success-soft); color: var(--success); }
+.pill-bad   { background: var(--danger-soft);  color: var(--danger); }
+
+/* ------------------------------- stats ------------------------------- */
+.stats {
+  display: grid; gap: .9rem; margin-bottom: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .9rem 1rem; box-shadow: var(--shadow);
+}
+.stat-label { display: block; color: var(--text-muted); font-size: .78rem; }
+.stat-value {
+  display: block; margin-top: .2rem; font-size: 1.5rem;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------- cards ------------------------------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.25rem; margin-bottom: 1.5rem;
+}
+.card-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+}
+.card-head h2 { margin: 0; font-size: 1.1rem; }
+.card-head-actions { display: flex; gap: .5rem; align-items: center; }
+
+/* ------------------------------- forms ------------------------------- */
+.form-row {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  margin: 1.1rem 0 .25rem; align-items: flex-end;
+}
+.field { display: flex; flex-direction: column; gap: .3rem; }
+.field > span { font-size: .75rem; color: var(--text-muted); font-weight: 600; }
+.field-grow { flex: 1 1 12rem; }
+.field-actions { flex-direction: row; gap: .5rem; }
+
+.input {
+  padding: .5rem .65rem;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: .9rem; min-width: 9rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.input:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.input-search { min-width: 12rem; }
+
+/* ------------------------------ buttons ------------------------------ */
+.btn {
+  padding: .5rem .9rem; border: 1px solid transparent;
+  border-radius: var(--radius-sm); font: inherit; font-size: .875rem;
+  font-weight: 600; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-ghost {
+  background: transparent; color: var(--text-muted); border-color: var(--border);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn-icon { padding: .3rem .55rem; font-size: .8rem; }
+.btn-icon.danger { color: var(--danger); }
+.btn-icon.danger:hover:not(:disabled) { background: var(--danger-soft); }
+
+.hidden { display: none !important; }
+
+/* ------------------------------- tables ------------------------------ */
+/* The wrapper scrolls horizontally so a narrow screen never clips the action buttons. */
+.table-wrap { overflow-x: auto; margin-top: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  text-align: left; padding: .55rem .6rem;
+  border-bottom: 1px solid var(--border); font-size: .9rem;
+}
+th {
+  color: var(--text-muted); font-size: .75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+tbody tr { transition: background .12s ease; }
+tbody tr:hover { background: var(--surface-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.actions-col, td.actions { text-align: right; white-space: nowrap; }
+td.actions .btn + .btn { margin-left: .3rem; }
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .82rem; color: var(--text-muted);
+}
+.empty { text-align: center; color: var(--text-muted); padding: 2rem 0; }
+/* A row mid-delete: dimmed and click-through, so it cannot be actioned twice. */
+tr.is-busy { opacity: .45; pointer-events: none; }
+
+/* Skeleton rows while the first fetch is in flight. */
+.skeleton span {
+  display: block; height: .8rem; border-radius: 4px;
+  background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ------------------- cache / timing badges ------------------- */
+/* A miss is blue rather than red: reading through to DynamoDB is normal behaviour,
+   not a fault. Only the product list gets HIT/MISS - it is the one cached read. */
+.badge {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: .1rem .45rem;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums; /* digits keep width, so it stops twitching */
+}
+.badge-hit     { background: var(--success-soft); color: var(--success); }
+.badge-miss    { background: var(--primary-soft); color: var(--primary); }
+.badge-neutral { background: var(--surface-2);    color: var(--text-muted); }
+.badge-miss    { display: none; }
+
+/* ------------------------------- toasts ------------------------------ */
+.toasts {
+  position: fixed; top: 1rem; right: 1rem; z-index: 50;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.toast {
+  padding: .6rem .9rem; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow); font-size: .875rem; max-width: 22rem;
+  animation: slide-in .18s ease;
+}
+.toast.ok    { border-left: 3px solid var(--success); }
+.toast.error { border-left: 3px solid var(--danger); }
+.toast.leaving { opacity: 0; transition: opacity .2s ease; }
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ------------------------------- dialog ------------------------------ */
+.dialog {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+  padding: 1.25rem; max-width: 26rem; box-shadow: var(--shadow);
+}
+.dialog::backdrop { background: rgba(6, 10, 16, .45); }
+.dialog h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.dialog-actions {
+  display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.1rem;
+}
+
+/* Visible to screen readers only - the pipeline animation below is decorative. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* --------------------------- order pipeline --------------------------- */
+.pipeline-card { animation: slide-in .2s ease; }
+.pipeline {
+  display: flex; align-items: flex-start; gap: .5rem;
+  padding: 1.25rem .25rem .5rem; overflow-x: auto;
+}
+.pipeline-stage {
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  flex: 0 0 auto; min-width: 4.5rem;
+}
+.pipeline-icons-row, .pipeline-labels-row { display: flex; gap: .6rem; }
+.pipeline-icon {
+  display: grid; place-items: center; flex: none;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--surface-2); border: 2px solid var(--border); font-size: 1.2rem;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.pipeline-label {
+  width: 2.75rem; font-size: .68rem; font-weight: 600; text-align: center;
+  color: var(--text-muted); transition: color .25s ease;
+}
+
+/* Real status per stage, set by app.js from GET /orders/:orderId/pipeline - "active"
+   means genuinely waiting on that Lambda right now, not just "next in line". */
+.pipeline-icon.is-active {
+  background: var(--primary-soft); border-color: var(--primary);
+  box-shadow: 0 0 0 5px var(--primary-soft);
+  animation: pipeline-pulse 1s ease-in-out infinite;
+}
+.pipeline-label.is-active { color: var(--primary); }
+.pipeline-icon.is-done {
+  background: var(--success-soft); border-color: var(--success);
+  box-shadow: none; animation: none;
+}
+.pipeline-label.is-done { color: var(--success); }
+.pipeline-icon.is-failed {
+  background: var(--danger-soft); border-color: var(--danger);
+  box-shadow: none; animation: none;
+}
+.pipeline-label.is-failed { color: var(--danger); }
+
+@keyframes pipeline-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.1); }
+}
+
+/* Connects two stages. Sits at a fixed offset from the top so it lines up with the
+   icon row's centre whether the stage next to it is a single icon or a pair. */
+.pipeline-arrow {
+  position: relative; flex: 1 1 2rem; min-width: 1.1rem; height: 2px;
+  margin-top: 1.375rem; background: var(--border); transition: background .25s ease;
+}
+.pipeline-arrow.is-flowing { background: var(--primary); }
+.pipeline-dot {
+  position: absolute; top: 50%; left: 0; width: .55rem; height: .55rem;
+  border-radius: 50%; background: var(--primary); opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+.pipeline-arrow.is-flowing .pipeline-dot { animation: pipeline-travel .5s ease-in-out forwards; }
+@keyframes pipeline-travel {
+  0%   { left: 0%;   opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { left: 100%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ------------------------------ responsive --------------------------- */
+@media (max-width: 640px) {
+  .form-row { flex-direction: column; align-items: stretch; }
+  .field, .input { width: 100%; }
+  .card-head-actions { width: 100%; }
+  .input-search { flex: 1; min-width: 0; }
+}
+
+/* Respect a reduced-motion preference: shimmer and slide are decoration only. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

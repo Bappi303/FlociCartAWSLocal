@@ -1,0 +1,14 @@
+{
+  "Comment": "Filled in by apply-cloudfront-record.sh",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "app.example.com.",
+        "Type": "CNAME",
+        "TTL": 60,
+        "ResourceRecords": [{ "Value": "filled-in-by-apply-cloudfront-record.sh" }]
+      }
+    }
+  ]
+}

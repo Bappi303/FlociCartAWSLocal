@@ -1,0 +1,59 @@
+name: flocicart-ci
+
+on:
+  push:
+  pull_request:
+
+# The whole point of this workflow: the same emulator the developer runs locally is what
+# CI runs, so "works on my machine" and "passes in CI" mean the same thing. No AWS
+# account, no secrets, no cost.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # The runnable project lives in a subdirectory of this repository.
+        working-directory: episodes/ep-14-wrap-up/project
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: episodes/ep-14-wrap-up/project/package-lock.json
+
+      # Deterministic installs from the lockfile; `npm install` could silently upgrade.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure local AWS environment
+        run: |
+          {
+            echo "AWS_ENDPOINT_URL=http://localhost:4566"
+            echo "AWS_DEFAULT_REGION=us-east-1"
+            echo "AWS_ACCESS_KEY_ID=test"
+            echo "AWS_SECRET_ACCESS_KEY=test"
+          } >> "$GITHUB_ENV"
+
+      # bootstrap.sh starts Floci itself and waits for it to be ready, so there is no
+      # separate "start the emulator" step to keep in sync with the local instructions.
+      - name: Bootstrap the stack
+        run: npm run bootstrap
+
+      - name: Integration smoke test
+        run: npm run test:integration
+
+      # Runs only when something failed - which is exactly when the logs are worth having.
+      - name: Floci logs on failure
+        if: failure()
+        run: docker compose logs floci
+
+      - name: Bootstrap logs on failure
+        if: failure()
+        run: cat dist/bootstrap-logs/*.log || true
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

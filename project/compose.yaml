@@ -1,0 +1,17 @@
+# Floci is the local AWS emulator this whole series runs against.
+# Every service (S3, DynamoDB, Lambda, RDS, ElastiCache, SQS, ...) is served from the
+# single port below, so the SDK only ever needs one endpoint override.
+services:
+  floci:
+    image: floci/floci:latest
+    container_name: flocicart-floci
+    ports:
+      # Single "edge" port that fronts every emulated AWS service.
+      - "4566:4566"
+    volumes:
+      # Floci runs Lambdas and the emulated engines as sibling containers on the host
+      # Docker daemon, so it needs the socket.
+      - /var/run/docker.sock:/var/run/docker.sock
+    # Required so the container can talk to the mounted Docker socket.
+    user: root
+    restart: unless-stopped

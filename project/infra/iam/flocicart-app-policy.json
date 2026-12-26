@@ -1,0 +1,90 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DdbCatalogCrud",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Scan",
+        "dynamodb:Query"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:000000000000:table/flocicart-products",
+        "arn:aws:dynamodb:us-east-1:000000000000:table/flocicart-products/index/*"
+      ]
+    },
+    {
+      "Sid": "DdbPipelineTracking",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:UpdateItem"],
+      "Resource": "arn:aws:dynamodb:us-east-1:000000000000:table/flocicart-order-pipeline"
+    },
+    {
+      "Sid": "SqsOrderSend",
+      "Effect": "Allow",
+      "Action": ["sqs:SendMessage", "sqs:GetQueueUrl"],
+      "Resource": "arn:aws:sqs:us-east-1:000000000000:orders-queue"
+    },
+    {
+      "Sid": "SqsOrderConsume",
+      "Effect": "Allow",
+      "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"],
+      "Resource": "arn:aws:sqs:us-east-1:000000000000:orders-queue"
+    },
+    {
+      "Sid": "SqsFanoutConsume",
+      "Effect": "Allow",
+      "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"],
+      "Resource": [
+        "arn:aws:sqs:us-east-1:000000000000:order-events-notifications",
+        "arn:aws:sqs:us-east-1:000000000000:order-events-analytics"
+      ]
+    },
+    {
+      "Sid": "SnsPublish",
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:us-east-1:000000000000:order-events"
+    },
+    {
+      "Sid": "SnsFindTopicFallbackListOnly",
+      "Effect": "Allow",
+      "Action": ["sns:ListTopics"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "XRayTracingWriteOnly",
+      "Effect": "Allow",
+      "Action": ["xray:PutTraceSegments", "xray:PutTelemetryRecords"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "VpcNetworkingForRdsAndRedis",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateNetworkInterface",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeSubnets",
+        "ec2:DeleteNetworkInterface",
+        "ec2:AssignPrivateIpAddresses",
+        "ec2:UnassignPrivateIpAddresses"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "WriteOwnLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": [
+        "arn:aws:logs:us-east-1:000000000000:log-group:/aws/lambda/flocicart-api:*",
+        "arn:aws:logs:us-east-1:000000000000:log-group:/aws/lambda/flocicart-orders-worker:*",
+        "arn:aws:logs:us-east-1:000000000000:log-group:/aws/lambda/flocicart-notifications-worker:*",
+        "arn:aws:logs:us-east-1:000000000000:log-group:/aws/lambda/flocicart-analytics-worker:*"
+      ]
+    }
+  ]
+}
